@@ -839,7 +839,7 @@ html.fit-open { overflow: hidden; }
 var CONFIG = { email: 'lemonsqueeze.group@gmail.com' };
 
 /* כתובת מערכת הלידים (Google Apps Script). משאירים ריק עד שמגדירים אותה. */
-var LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzU_fpcodUBdHFzz-KY7klmY0H5EUM2QSCbkB-u2pnCHYQyIFY_E0OQO1b2r2c5AvHIXw/exec';
+var LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz6Cc_9-Jimip1fu1_q4mN9VDLIYnIn6g7FVKPyR2fmxHYvIYHpdTwwfp91anCMeHkg6A/exec';
 function sendLead(payload, onOk, onFail) {
   if (!LEADS_ENDPOINT) { onFail(); return; }
   fetch(LEADS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
