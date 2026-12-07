@@ -361,6 +361,8 @@ html.fit-open { overflow: hidden; }
 .msg.me { align-self: flex-end; background: var(--ink); color: #fff; border: 0; border-top-left-radius: 6px; font: inherit; font-size: .97rem; text-align: start; cursor: pointer; display: grid; gap: 2px; }
 .msg.me .edit { font-size: .72rem; opacity: .6; }
 .msg.me:hover .edit { opacity: 1; text-decoration: underline; }
+.locked .msg.me { pointer-events: none; cursor: default; }
+.locked .msg.me .edit { display: none; }
 .msg.card { width: min(100%, 32em); padding: 6px 0 0; overflow: hidden; }
 .msg.card .sum { margin: 0; border: 0; border-radius: 0; }
 .sum { margin: 0; }
@@ -942,13 +944,13 @@ function sendLead(payload, onOk, onFail) {
     { id: 'name', kind: 'text', sum: 'שם', bot: ['מעולה, כמעט סיימנו.', 'איך קוראים לכם?'], ph: 'שם מלא', label: 'שם מלא', ac: 'name' },
     { id: 'phone', kind: 'tel', sum: 'טלפון', bot: function (a) { return ['נעים להכיר, ' + a.name + '.', 'מה מספר הטלפון, כדי שנחזור אליכם?']; }, ph: 'מספר טלפון', label: 'מספר טלפון', ac: 'tel' },
     { id: 'biz', kind: 'text', sum: 'עסק', optional: true, empty: 'בלי שם עסק', bot: ['ואיך קוראים לעסק?'], ph: 'שם העסק', label: 'שם העסק', ac: 'organization' },
-    { id: 'time', kind: 'chips', sum: 'זמן נוח לשיחה', bot: ['ומתי הכי נוח שנתקשר?'], options: [
+    { id: 'time', kind: 'chips', sum: 'זמן נוח לשיחה', bot: ['ומתי הכי נוח שנתקשר?', 'אחרי הבחירה הפרטים יישלחו אלינו אוטומטית.'], options: [
       ['any', 'אין העדפה'], ['am', 'בוקר'], ['noon', 'צהריים'], ['pm', 'אחר הצהריים']] }
   ];
   S.forEach(function (s) { if (s.options) { s.map = {}; s.options.forEach(function (o) { s.map[o[0]] = o[1]; }); } });
 
   var state, token = 0, cameFromPage = false, lastFocus = null;
-  function reset() { state = { i: 0, ans: {}, finished: false }; }
+  function reset() { state = { i: 0, ans: {}, finished: false, send: null, shown: false, statusNode: null }; }
   reset();
 
   function display(s) {
@@ -984,7 +986,7 @@ function sendLead(payload, onOk, onFail) {
     var span = document.createElement('span'); span.textContent = t;
     var ed = document.createElement('span'); ed.className = 'edit'; ed.textContent = 'שינוי';
     b.appendChild(span); b.appendChild(ed);
-    b.addEventListener('click', function () { rebuild(k, false); });
+    b.addEventListener('click', function () { if (state.send === 'pending' || state.send === 'ok') return; rebuild(k, false); });
     inner.appendChild(b); scrollDown();
   }
   function typingEl() {
@@ -1004,39 +1006,56 @@ function sendLead(payload, onOk, onFail) {
   }
   function progress() { barEl.style.width = Math.round(Math.min(state.i, S.length) / S.length * 100) + '%'; }
 
+  /* שליחה אוטומטית של הליד בסיום השאלון */
+  function leadPayload() {
+    var lead = { source: 'שאלון התאמה', fit: isGood() ? 'גבוהה' : 'לבדיקה בפגישה' };
+    S.forEach(function (q) { if (q.sum && state.ans[q.id] !== undefined) lead[q.id] = display(q); });
+    return lead;
+  }
+  function showStatus() {
+    var n = state.statusNode; if (!n) return;
+    n.textContent = state.send === 'ok' ? 'הפרטים התקבלו, ונשתמש בהם רק כדי לחזור אליכם. נדבר בקרוב.'
+      : state.send === 'fail' ? 'לא הצלחנו לשלוח את הפרטים. אפשר לנסות שוב או לשלוח לנו באימייל.'
+      : 'שולחים את הפרטים...';
+  }
+  function startSend() {
+    var st = state, tries = 0;
+    st.send = 'pending'; inner.classList.add('locked'); showStatus();
+    (function attempt() {
+      if (st !== state) return;
+      sendLead(leadPayload(),
+        function () { if (st !== state) return; st.send = 'ok'; showStatus(); if (st.shown) renderTray(); },
+        function () {
+          if (st !== state) return;
+          if (tries++ < 1) { setTimeout(attempt, 1500); return; }
+          st.send = 'fail'; inner.classList.remove('locked'); showStatus(); if (st.shown) renderTray();
+        });
+    })();
+  }
+
   function doneMsgs() {
     var good = isGood();
     return [
       'תודה, ' + state.ans.name + '.',
       { text: good ? 'נראה שיש התאמה טובה. ממה שסיפרתם, יש לנו מה לעשות ביחד.' : 'יש כמה דברים שנרצה לבדוק יחד בפגישה, כדי להבין מה נכון לעסק שלכם. זה לא אומר שאין התאמה: עצם הפנייה מעידה על רצון אמיתי להעלות את העסק לגבהים שמגיעים לו, ואנחנו רוצים לעזור לכם להגיע לשם.', cls: 'verdict' },
-      function () {
-        var card = document.createElement('div'); card.className = 'msg bot card';
-        var dl = document.createElement('dl'); dl.className = 'sum';
-        S.forEach(function (s) {
-          if (!s.sum) return;
-          var row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-          dt.textContent = s.sum; dd.textContent = display(s); row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
-        });
-        card.appendChild(dl); return card;
-      },
-      LEADS_ENDPOINT ? 'לאן נוח לכם לשלוח אלינו את הפרטים? אפשר ישירות מכאן או באימייל. הפרטים עוד לא נשלחו, והם יישמרו אצלנו רק כדי לחזור אליכם.' : 'לאן נוח לכם לשלוח אלינו את הפרטים? כדי שנחזור אליכם עם מועד לפגישה, שלחו לנו את התשובות באימייל. הן עוד לא נשלחו לשום מקום.'
+      function () { var p = document.createElement('p'); p.className = 'msg bot'; state.statusNode = p; showStatus(); return p; }
     ];
   }
 
   function playStep(animate) {
     tray.hidden = true;
-    var list = state.i >= S.length ? doneMsgs() : botMsgs(S[state.i]);
-    play(list, animate, renderTray);
+    var fin = state.i >= S.length, list = fin ? doneMsgs() : botMsgs(S[state.i]);
+    play(list, animate, function () { if (fin) state.shown = true; renderTray(); });
   }
   function rebuild(i, animate) {
-    token++; state.i = i; state.finished = false; inner.innerHTML = ''; progress();
+    token++; state.i = i; state.finished = false; state.send = null; state.shown = false; state.statusNode = null; inner.classList.remove('locked'); inner.innerHTML = ''; progress();
     for (var k = 0; k < i; k++) { botMsgs(S[k]).forEach(function (m) { push(m, false); }); addMe(k, false); }
     playStep(animate);
   }
   function submit(v) {
     var s = S[state.i]; token++; tray.hidden = true;
     state.ans[s.id] = v; addMe(state.i, true); state.i++; progress();
-    if (state.i >= S.length) state.finished = true;
+    if (state.i >= S.length) { state.finished = true; startSend(); }
     playStep(true);
   }
 
@@ -1047,8 +1066,11 @@ function sendLead(payload, onOk, onFail) {
     var focusEl = null;
 
     if (i >= S.length) {
+      if (state.send !== 'fail') { tray.hidden = true; return; }
       var acts = document.createElement('div'); acts.className = 'done-actions';
       var msg = buildMessage();
+      var rt = document.createElement('button'); rt.type = 'button'; rt.className = 'btn btn-primary'; rt.textContent = 'ניסיון נוסף';
+      rt.addEventListener('click', function () { tray.hidden = true; startSend(); });
       var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn btn-secondary'; cp.textContent = 'העתקת התשובות';
       cp.addEventListener('click', function () {
         var ok = function () { var t = cp.textContent; cp.textContent = 'הועתק'; setTimeout(function () { cp.textContent = t; }, 1600); };
@@ -1057,19 +1079,7 @@ function sendLead(payload, onOk, onFail) {
       });
       var ml = document.createElement('a'); ml.className = 'btn btn-secondary'; ml.textContent = 'שליחה באימייל';
       ml.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('בקשה לפגישה: ' + state.ans.name) + '&body=' + encodeURIComponent(msg);
-      if (LEADS_ENDPOINT) {
-        var sd = document.createElement('button'); sd.type = 'button'; sd.className = 'btn btn-primary'; sd.textContent = 'שליחת הפרטים';
-        sd.addEventListener('click', function () {
-          sd.disabled = true; sd.textContent = 'שולחים...'; err.textContent = '';
-          var lead = { source: 'שאלון התאמה', fit: isGood() ? 'גבוהה' : 'לבדיקה בפגישה' };
-          S.forEach(function (q) { if (q.sum && state.ans[q.id] !== undefined) lead[q.id] = display(q); });
-          sendLead(lead,
-            function () { sd.textContent = 'הפרטים נשלחו'; err.textContent = 'תודה! נחזור אליכם בהקדם.'; },
-            function () { sd.disabled = false; sd.textContent = 'שליחת הפרטים'; err.textContent = 'לא הצלחנו לשלוח. אפשר לשלוח באימייל.'; });
-        });
-        acts.appendChild(sd);
-      }
-            acts.appendChild(cp); acts.appendChild(ml); box.appendChild(acts);
+      acts.appendChild(rt); acts.appendChild(cp); acts.appendChild(ml); box.appendChild(acts);
     } else if (s.kind === 'chips') {
       var wrap = document.createElement('div'); wrap.className = 'chips';
       s.options.forEach(function (o) {
