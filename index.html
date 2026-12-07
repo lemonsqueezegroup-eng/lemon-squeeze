@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4a46e066-2c1d-4e06-9a86-7078efb4c1b2
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
+<title>Lemon Squeeze</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lemon Squeeze, סוכנות פרסום לעסקי שירות. מודדים את הכסף שנכנס לעסק בסוף החודש.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Jost:wght@500&display=swap">
+<style>
+/* Layout: quiet white product-site. Hairline grid, hero with a campaign-dashboard mock, bento services, timeline process.
+   Single committed look: white + ink + one lemon accent used only for the mark and small signals. */
+:root {
+  --bg: #FFFFFF;
+  --bg-soft: #F6F6F4;
+  --ink: #0B0B0C;
+  --text: #26262A;
+  --muted: #5C5F66;
+  --line: #E7E7E3;
+  --line-strong: #D3D3CD;
+  --lemon: #FFD21A;
+  --lemon-soft: #FFF6C2;
+
+  --f-body: "Inter", "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-brand: "Jost", "Heebo", system-ui, sans-serif;
+
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+  --r: 14px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--f-body); font-size: 1rem; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+h1, h2, h3 { color: var(--ink); margin: 0; text-wrap: balance; font-weight: 700; }
+p { margin: 0; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+::selection { background: var(--lemon); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-right: var(--gutter-r); padding-left: var(--gutter-l); }
+.skip { position: absolute; inset-inline-start: 12px; top: -64px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 80; font-weight: 600; }
+.skip:focus { top: 12px; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+.label { font-family: var(--f-mono); font-size: .75rem; font-weight: 500; letter-spacing: .04em; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; direction: ltr; text-transform: uppercase; }
+.label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lemon); box-shadow: 0 0 0 3px var(--lemon-soft); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 .95rem/1 var(--f-body); padding: 0 20px; height: 46px; border-radius: 10px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease; white-space: nowrap; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn-primary { background: var(--ink); color: #fff; box-shadow: 0 1px 2px rgba(11,11,12,.2), inset 0 1px 0 rgba(255,255,255,.14); }
+.btn-primary:hover { background: #26262A; }
+.btn-secondary { background: #fff; color: var(--ink); border-color: var(--line-strong); }
+.btn-secondary:hover { background: var(--bg-soft); border-color: var(--ink); }
+.btn-sm { height: 38px; padding: 0 16px; font-size: .875rem; }
+
+/* Header */
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--line); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; direction: ltr; unicode-bidi: isolate; line-height: 1; color: var(--ink); }
+.brand-mark { width: 20px; height: 27px; flex: none; }
+.brand-word { font-family: var(--f-brand); font-weight: 500; font-size: 1.3rem; letter-spacing: -.01em; }
+.brand-word b { font-weight: 500; }
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a:not(.btn) { text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--muted); padding-block: 10px; transition: color .15s ease; }
+.nav a:not(.btn):hover { color: var(--ink); }
+
+/* Hero */
+.hero { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 20%, transparent 75%); opacity: .7; pointer-events: none; }
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(48px, 7vw, 96px) clamp(48px, 7vw, 96px); }
+.hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; margin-top: 20px; }
+.hero h1 .mark { background: linear-gradient(transparent 62%, var(--lemon) 62% 92%, transparent 92%); padding-inline: .06em; }
+.hero-sub { margin-top: 20px; max-width: 30em; color: var(--muted); font-size: 1.0625rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.hero-meta { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .85rem; color: var(--muted); }
+.hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.hero-meta svg { width: 16px; height: 16px; color: var(--ink); flex: none; }
+
+/* Dashboard mock */
+.dash { background: #fff; border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: 0 1px 2px rgba(11,11,12,.04), 0 24px 48px -24px rgba(11,11,12,.18); overflow: hidden; }
+.dash-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--bg-soft); }
+.dash-bar b { font-size: .875rem; font-weight: 600; color: var(--ink); }
+.dash-bar small { font-family: var(--f-mono); font-size: .68rem; color: var(--muted); direction: ltr; text-transform: uppercase; letter-spacing: .04em; }
+.dash-body { padding: 20px 18px 18px; display: grid; gap: 18px; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kpi { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.kpi small { display: block; color: var(--muted); font-size: .78rem; }
+.kpi b { display: block; font-size: 1.4rem; line-height: 1.2; color: var(--ink); font-weight: 700; letter-spacing: -.02em; direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+.kpi em { font-style: normal; font-size: .75rem; color: #2F6F3E; font-weight: 600; }
+.funnel-title { font-size: .78rem; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+.funnel { display: grid; gap: 9px; }
+.frow { display: grid; grid-template-columns: 7.6em minmax(0, 1fr) 2.4em; align-items: center; gap: 10px; font-size: .84rem; }
+.frow span:first-child { color: var(--text); }
+.bar { height: 10px; background: var(--bg-soft); border-radius: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ink); border-radius: 6px; }
+.bar i.hot { background: var(--lemon); box-shadow: inset 0 0 0 1px rgba(11,11,12,.55); }
+.frow b { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+.dash-foot { padding: 12px 18px; border-top: 1px solid var(--line); font-size: .76rem; color: var(--muted); }
+
+/* Channels strip */
+.channels { border-bottom: 1px solid var(--line); padding-block: 22px; }
+.channels-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+.channels p { font-size: .85rem; color: var(--muted); }
+.channels ul { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 0; padding: 0; direction: ltr; }
+.channels li { font-family: var(--f-brand); font-size: 1.05rem; font-weight: 500; color: #8A8D93; letter-spacing: -.01em; }
+
+/* Sections */
+section { padding-block: clamp(64px, 8vw, 112px); }
+.soft { background: var(--bg-soft); border-block: 1px solid var(--line); }
+.head { max-width: 40em; margin-bottom: clamp(32px, 4vw, 52px); }
+.head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.18; letter-spacing: -.025em; margin-top: 14px; font-weight: 700; }
+.head p { margin-top: 14px; color: var(--muted); max-width: 34em; }
+
+/* Compare */
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.col { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 26px; }
+.col h3 { font-size: .8rem; font-family: var(--f-mono); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); direction: ltr; text-align: right; }
+.col ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.col li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding-block: 14px; border-top: 1px solid var(--line); font-size: .975rem; align-items: start; }
+.col li svg { width: 20px; height: 20px; margin-top: 2px; }
+.col-them li { color: var(--muted); }
+.col-us { border-color: var(--ink); box-shadow: 0 0 0 4px var(--bg-soft), 0 0 0 5px var(--line); }
+.col-us h3 { color: var(--ink); }
+.col-us li { color: var(--ink); font-weight: 500; }
+
+/* Services bento */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.card { grid-column: span 4; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s ease, box-shadow .2s ease, transform .2s ease; }
+.card.w6 { grid-column: span 4; }
+.card:hover { border-color: var(--line-strong); box-shadow: 0 12px 28px -16px rgba(11,11,12,.2); transform: translateY(-2px); }
+.ico { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-soft); display: grid; place-items: center; color: var(--ink); margin-bottom: 8px; }
+.ico svg { width: 20px; height: 20px; }
+.card h3 { font-size: 1.0625rem; letter-spacing: -.01em; }
+.card p { color: var(--muted); font-size: .94rem; line-height: 1.65; }
+.card .out { color: var(--ink); font-weight: 600; font-size: .94rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: auto 0 0; padding: 14px 0 0; }
+.tags li { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .03em; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; direction: ltr; }
+
+/* Platform logos */
+.logo { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; background: #fff; border: 1px solid var(--line); border-radius: 9px; font-family: "Jost", "Heebo", system-ui, sans-serif; font-weight: 500; font-size: .95rem; letter-spacing: -.01em; line-height: 1; color: #0B0B0C; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+.logo svg { height: 18px; width: auto; flex: none; display: block; }
+.logo .inl { display: inline-flex; align-items: center; gap: 1px; }
+.logo .tt { text-shadow: 1px 1px 0 #25F4EE, -1px -1px 0 #FE2C55; font-weight: 600; }
+.logo .dot { width: 7px; height: 7px; border-radius: 50%; background: #FF6A13; display: inline-block; margin-top: 3px; }
+.logos { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; direction: ltr; justify-content: flex-end; }
+.channels .logo-row { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; direction: ltr; }
+
+/* Process */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; position: relative; }
+.step { position: relative; padding: 28px 22px 0 22px; border-top: 1px solid var(--line-strong); }
+.step:first-child { padding-inline-start: 0; }
+.step::before { content: ""; position: absolute; top: -5px; inset-inline-start: 0; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
+.step:not(:first-child)::before { inset-inline-start: 22px; }
+.step .n { font-family: var(--f-mono); font-size: .75rem; color: var(--muted); direction: ltr; display: block; text-align: right; }
+.step h3 { font-size: 1.0625rem; margin-top: 6px; }
+.step p { margin-top: 8px; color: var(--muted); font-size: .94rem; line-height: 1.65; }
+
+/* Brief */
+.brief-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.brief { background: #fff; border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 48px -28px rgba(11,11,12,.2); }
+.brief .dash-bar { background: #fff; }
+.brief dl { margin: 0; padding: 4px 18px; }
+.brief .row { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .93rem; line-height: 1.55; }
+.brief .row:last-child { border-bottom: 0; }
+.brief dt { color: var(--muted); font-size: .85rem; }
+.brief dd { margin: 0; color: var(--ink); font-weight: 500; }
+.brief .goal { background: var(--lemon-soft); padding: 1px 8px; border-radius: 5px; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Principles */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.principle { border-top: 1px solid var(--ink); padding-top: 18px; }
+.principle h3 { font-size: 1.0625rem; }
+.principle p { margin-top: 8px; color: var(--muted); font-size: .94rem; line-height: 1.65; }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; font-weight: 600; font-size: 1rem; color: var(--ink); min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 10px; height: 10px; border-inline-end: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s ease; margin-inline-end: 4px; }
+.faq details[open] summary::after { transform: rotate(-135deg); }
+.faq details p { padding: 0 0 20px; color: var(--muted); max-width: 38em; font-size: .96rem; }
+
+/* CTA */
+.cta-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 22px; padding: clamp(24px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.cta-box h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); line-height: 1.15; letter-spacing: -.03em; font-weight: 800; }
+.cta-box .lead { margin-top: 14px; color: var(--muted); max-width: 26em; }
+.contact-direct { margin-top: 26px; display: grid; }
+.contact-direct .item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding-block: 12px; border-top: 1px solid var(--line-strong); font-size: .94rem; }
+.contact-direct .k { min-width: 5em; color: var(--muted); }
+.contact-direct a { color: var(--ink); font-weight: 500; text-underline-offset: 4px; }
+.contact-direct .v { color: var(--ink); font-weight: 500; }
+.copy { font: 600 .78rem var(--f-body); border: 1px solid var(--line-strong); background: #fff; color: var(--ink); border-radius: 8px; padding: 0 12px; height: 32px; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; transition: border-color .15s ease, background-color .15s ease; }
+.copy:hover { border-color: var(--ink); background: var(--bg-soft); }
+.form { background: #fff; border: 1px solid var(--line-strong); border-radius: 16px; padding: clamp(20px, 3vw, 28px); display: grid; gap: 14px; box-shadow: 0 24px 48px -32px rgba(11,11,12,.25); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: .85rem; font-weight: 600; color: var(--ink); }
+.field input, .field textarea { width: 100%; font: inherit; font-size: .95rem; color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; padding: 0 14px; height: 46px; transition: border-color .15s ease, box-shadow .15s ease; }
+.field textarea { height: auto; min-height: 96px; padding: 12px 14px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px var(--lemon-soft); }
+.form .btn { width: 100%; height: 48px; }
+.form-note { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+.form-out { display: grid; gap: 10px; }
+.form-out[hidden] { display: none; }
+.form-out textarea { min-height: 130px; font-size: .9rem; }
+
+/* ---------- Motion layer: scroll progress, floating hero cards, statement scrub, lead journey, spotlight cards, floating CTA ---------- */
+.spb { position: fixed; top: env(safe-area-inset-top, 0px); inset-inline: 0; height: 3px; z-index: 59; pointer-events: none; }
+.spb i { display: block; height: 100%; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: right; }
+
+/* Floating cards around the hero dashboard */
+.hero-art { position: relative; }
+.float { position: absolute; z-index: 3; transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0); will-change: transform; pointer-events: none; }
+.float-in { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line-strong); border-radius: 12px; padding: 10px 14px 10px 16px; box-shadow: 0 14px 30px -14px rgba(11,11,12,.3); white-space: nowrap; }
+.float-in b { display: block; color: var(--ink); font-weight: 600; font-size: .84rem; line-height: 1.3; }
+.float-in small { display: block; color: var(--muted); font-size: .74rem; line-height: 1.3; }
+.fdot { width: 30px; height: 30px; border-radius: 9px; background: var(--lemon); display: grid; place-items: center; flex: none; }
+.fdot svg { width: 16px; height: 16px; color: var(--ink); }
+.hero .dash-body { padding-bottom: 100px; }
+.f1 { top: -44px; left: -10px; }
+.f2 { bottom: 66px; right: -22px; }
+.f3 { bottom: 50px; left: -14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .float-in { animation: bob 6s ease-in-out infinite; }
+  .f2 .float-in { animation-duration: 7.5s; animation-delay: -2s; }
+  .f3 .float-in { animation-duration: 6.8s; animation-delay: -4s; }
+}
+@keyframes bob { 50% { transform: translateY(-9px); } }
+
+/* Statement: words light up with scroll */
+.statement { padding-block: clamp(56px, 7vw, 96px) clamp(24px, 3vw, 40px); }
+.scrub { margin: 0; max-width: 30em; font-size: clamp(1.55rem, 3.4vw, 2.6rem); line-height: 1.4; letter-spacing: -.025em; font-weight: 700; color: var(--ink); }
+.scrub.on span { color: #858890; transition: color .3s ease; }
+.scrub.on span.lit { color: var(--ink); }
+
+/* Lead journey: sticky visual + steps that take over as you scroll */
+.journey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.j-steps { list-style: none; margin: 0; padding: 0; }
+.j-step { min-height: 52vh; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding-inline-start: 28px; border-inline-start: 2px solid var(--line); transition: border-color .35s ease; position: relative; }
+.j-step:last-child { min-height: 64vh; }
+.j-step::before { content: ""; position: absolute; inset-inline-start: -7px; top: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--line-strong); transition: background-color .3s ease, border-color .3s ease, transform .3s ease; }
+.j-step .n { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .04em; color: #858890; direction: ltr; text-align: right; transition: color .3s ease; }
+.j-step h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); letter-spacing: -.02em; color: #6B6E75; transition: color .3s ease; }
+.j-step p { color: #6B6E75; max-width: 26em; transition: color .3s ease; }
+.j-step.past { border-color: var(--ink); }
+.j-step.past::before { background: var(--ink); border-color: var(--ink); }
+.j-step.on { border-color: var(--ink); }
+.j-step.on::before { background: var(--lemon); border-color: var(--ink); transform: scale(1.35); }
+.j-step.on .n { color: var(--ink); }
+.j-step.on h3 { color: var(--ink); }
+.j-step.on p { color: var(--text); }
+.j-step .btn { margin-top: 14px; align-self: flex-start; }
+
+.j-visual { position: sticky; top: 96px; }
+.j-card { background: #fff; border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: 0 1px 2px rgba(11,11,12,.04), 0 30px 60px -30px rgba(11,11,12,.25); overflow: hidden; }
+.j-top { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--bg-soft); }
+.j-av { width: 34px; height: 34px; border-radius: 50%; background: var(--lemon); display: grid; place-items: center; flex: none; }
+.j-av svg { width: 16px; height: 16px; color: var(--ink); }
+.j-top > div { flex: 1; min-width: 0; line-height: 1.3; }
+.j-top b { display: block; color: var(--ink); font-size: .9rem; font-weight: 600; }
+.j-top small { color: var(--muted); font-size: .76rem; }
+.j-pill { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .04em; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; background: #fff; direction: ltr; }
+.j-views { position: relative; height: 270px; }
+.j-view { position: absolute; inset: 0; padding: 22px 20px 18px; display: flex; flex-direction: column; gap: 12px; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+.j-view.on { opacity: 1; transform: none; }
+.jnote { margin-top: auto; color: var(--muted); font-size: .85rem; }
+.jchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.jchip { font-size: .78rem; font-weight: 600; border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px; background: #fff; color: var(--ink); }
+.jchip.on { background: var(--lemon); border-color: var(--ink); }
+.jchip.no { color: #858890; text-decoration: line-through; border-style: dashed; }
+.jbox { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 9px; }
+.jbox small { font-family: var(--f-mono); font-size: .68rem; color: var(--muted); letter-spacing: .04em; direction: ltr; text-align: right; }
+.sk { height: 9px; border-radius: 6px; background: var(--line); }
+.sk.s1 { width: 62%; background: var(--ink); height: 11px; } .sk.s2 { width: 92%; } .sk.s3 { width: 74%; }
+.jbtn { align-self: flex-start; background: var(--ink); color: #fff; font-size: .78rem; font-weight: 600; border-radius: 8px; padding: 7px 14px; }
+.jbubble { max-width: 86%; padding: 10px 14px; border-radius: 14px; font-size: .86rem; line-height: 1.5; }
+.jbubble.a { align-self: flex-start; background: var(--bg-soft); border: 1px solid var(--line); border-top-right-radius: 4px; color: var(--ink); }
+.jbubble.b { align-self: flex-end; background: var(--ink); color: #fff; border-top-left-radius: 4px; }
+.jbig { display: flex; align-items: center; gap: 14px; }
+.jbig .fdot { width: 46px; height: 46px; border-radius: 50%; }
+.jbig .fdot svg { width: 22px; height: 22px; }
+.jbig b { display: block; color: var(--ink); font-size: 1.15rem; line-height: 1.3; }
+.jbig span { color: var(--muted); font-size: .88rem; }
+.j-track { position: relative; height: 3px; background: var(--line); margin: 0 18px 18px; border-radius: 3px; }
+.j-track i { position: absolute; inset-block: 0; inset-inline-start: 0; width: 16.7%; background: var(--ink); border-radius: 3px; transition: width .5s cubic-bezier(.2, .7, .2, 1); }
+.j-track i::after { content: ""; position: absolute; inset-inline-end: -6px; top: -5px; width: 13px; height: 13px; border-radius: 50%; background: var(--lemon); border: 2px solid var(--ink); }
+
+/* Spotlight on service cards */
+.card { position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease; background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 210, 26, .2), transparent 62%); }
+.card:hover::before { opacity: 1; }
+.card > * { position: relative; z-index: 1; }
+
+/* Floating CTA */
+.fab { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 55; display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 22px 0 20px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: .95rem; box-shadow: 0 18px 40px -12px rgba(11,11,12,.5), 0 0 0 1px rgba(255,255,255,.12) inset; transform: translate(-50%, 24px); opacity: 0; visibility: hidden; transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .25s ease, visibility .25s; white-space: nowrap; }
+.fab.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+.fab small { color: var(--lemon); font-weight: 500; font-size: .8rem; }
+.fab:hover { background: #26262A; }
+.fab .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--lemon); flex: none; }
+@media (prefers-reduced-motion: no-preference) { .fab .pulse { animation: pulse 2s ease-out infinite; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 210, 26, .7); } 100% { box-shadow: 0 0 0 10px rgba(255, 210, 26, 0); } }
+
+@media (prefers-reduced-motion: reduce) { .j-view, .j-step, .j-track i, .fab { transition: none; } }
+@media (max-width: 960px) {
+  .hero-art { max-width: 560px; margin-inline: auto; width: 100%; }
+  .f1, .f3 { display: none; } .f2 { right: 8px; bottom: 60px; }
+  .journey { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .j-visual { order: -1; top: calc(72px + env(safe-area-inset-top, 0px)); z-index: 5; padding-block: 8px; background: linear-gradient(var(--bg) 88%, transparent); }
+  .j-steps { margin-inline-start: 14px; }
+  .j-top { padding: 10px 14px; }
+  .j-views { height: 172px; }
+  .j-view { padding: 14px 16px; gap: 10px; }
+  .j-view .jnote { display: none; }
+  .j-view:nth-child(3) .jbox, .j-view:nth-child(6) .jbox { display: none; }
+  .j-view:nth-child(4) .jbubble:nth-child(3) { display: none; }
+  .j-track { margin: 0 16px 14px; }
+  .j-step, .j-step:last-child { min-height: 40vh; }
+}
+@media (max-width: 640px) {
+  .fab small { display: none; }
+}
+@media (min-width: 521px) and (max-width: 960px) { .f3 { display: block; left: 8px; } }
+
+/* Fit chat (separate view at #fit): one conversation thread, bot on the start side, answers as bubbles, choices in a tray */
+html.fit-open { overflow: hidden; }
+.fit { position: fixed; inset: 0; z-index: 100; background: #F3F2EC; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
+.fit[hidden] { display: none; }
+.fit-head { flex: none; background: #fff; border-bottom: 1px solid var(--line); }
+.fit-head .row { display: flex; align-items: center; gap: 12px; height: 64px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--lemon); display: grid; place-items: center; flex: none; }
+.avatar svg { width: 15px; height: 20px; }
+.fit-who { display: grid; line-height: 1.3; flex: 1; min-width: 0; }
+.fit-who b { color: var(--ink); font-size: .95rem; font-family: var(--f-brand); font-weight: 500; direction: ltr; text-align: right; }
+.fit-who small { color: var(--muted); font-size: .78rem; display: flex; align-items: center; gap: 6px; }
+.fit-who small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none; }
+.fit-close { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background-color .15s ease, border-color .15s ease; flex: none; }
+.fit-close:hover { background: var(--bg-soft); border-color: var(--ink); }
+.fit-close svg { width: 16px; height: 16px; }
+.fit-progress { height: 3px; background: var(--line); }
+.fit-progress i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .4s ease; }
+
+.fit-thread { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; }
+.fit-thread-in { max-width: 680px; margin-inline: auto; padding: 24px var(--gutter-r) 20px var(--gutter-l); display: flex; flex-direction: column; gap: 10px; min-height: 100%; justify-content: flex-end; }
+.msg { max-width: min(88%, 32em); padding: 12px 16px; border-radius: 18px; line-height: 1.55; font-size: .97rem; overflow-wrap: anywhere; margin: 0; }
+.msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-top-right-radius: 6px; color: var(--ink); }
+.msg.verdict { background: var(--lemon-soft); border-color: var(--ink); font-weight: 600; }
+.msg.me { align-self: flex-end; background: var(--ink); color: #fff; border: 0; border-top-left-radius: 6px; font: inherit; font-size: .97rem; text-align: start; cursor: pointer; display: grid; gap: 2px; }
+.msg.me .edit { font-size: .72rem; opacity: .6; }
+.msg.me:hover .edit { opacity: 1; text-decoration: underline; }
+.msg.card { width: min(100%, 32em); padding: 6px 0 0; overflow: hidden; }
+.msg.card .sum { margin: 0; border: 0; border-radius: 0; }
+.sum { margin: 0; }
+.sum div { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.5; }
+.sum div:last-child { border-bottom: 0; }
+.sum dt { color: var(--muted); }
+.sum dd { margin: 0; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.typing { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 18px; border-top-right-radius: 6px; padding: 15px 16px; display: flex; gap: 5px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: #9A9DA3; display: block; }
+
+.fit-tray { flex: none; background: #fff; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); max-height: 50vh; overflow-y: auto; }
+.fit-tray[hidden] { display: none; }
+.fit-tray-in { max-width: 680px; margin-inline: auto; padding: 14px var(--gutter-r) 14px var(--gutter-l); display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 600 .92rem/1.3 var(--f-body); color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer; transition: background-color .15s ease; text-align: start; }
+.chip:hover { background: var(--lemon-soft); }
+.chip[aria-pressed="true"], .chip.picked { background: var(--lemon); }
+.chip.ghost { border-color: var(--line-strong); color: var(--muted); font-weight: 500; }
+.tray-row { display: flex; gap: 8px; }
+.tray-input { flex: 1; min-width: 0; height: 48px; border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 0 20px; font: inherit; font-size: 1rem; color: var(--ink); background: #fff; }
+.tray-input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 3px var(--lemon-soft); }
+.send { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: #fff; border: 0; display: grid; place-items: center; cursor: pointer; flex: none; }
+.send:hover { background: #26262A; }
+.send svg { width: 18px; height: 18px; }
+.fit-err { color: #B3261E; font-size: .88rem; margin: 0; min-height: 0; }
+.fit-err:empty { display: none; }
+.tray-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.linkbtn { background: none; border: 0; color: var(--muted); font: 500 .85rem var(--f-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px; min-height: 32px; }
+.linkbtn:hover { color: var(--ink); }
+.done-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.done-actions .btn { height: 44px; }
+.fit :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .msg.new { animation: pop .3s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .typing i { animation: blink 1s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes blink { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .fit-thread { scroll-behavior: auto; } .fit-progress i, .chip { transition: none; } }
+@media (max-width: 640px) {
+  .sum div { grid-template-columns: 6em minmax(0, 1fr); }
+  .done-actions .btn { flex: 1 1 100%; }
+}
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding-block: 32px 44px; font-size: .85rem; color: var(--muted); }
+.footer-row { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between; }
+
+/* Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .label, .hero h1, .hero-sub, .hero-actions, .hero-meta, .dash { animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .hero h1 { animation-delay: .06s; } .hero-sub { animation-delay: .14s; } .hero-actions { animation-delay: .22s; } .hero-meta { animation-delay: .3s; } .dash { animation-delay: .2s; }
+  .bar i { animation: grow .9s cubic-bezier(.2, .7, .2, 1) .45s backwards; transform-origin: right; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card, .btn { transition: none; } }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid, .brief-grid, .faq-grid, .cta-box { grid-template-columns: minmax(0, 1fr); }
+  .compare, .principles { grid-template-columns: minmax(0, 1fr); }
+  .card, .card.w6 { grid-column: span 6; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+  .step:nth-child(3) { padding-inline-start: 0; }
+  .step:nth-child(3)::before { inset-inline-start: 0; }
+}
+@media (max-width: 640px) {
+  .nav a:not(.btn) { display: none; }
+  .card, .card.w6 { grid-column: span 12; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .step, .step:nth-child(3) { padding-inline: 0 0; padding-inline-start: 22px; border-top: 0; border-inline-start: 1px solid var(--line-strong); padding-bottom: 8px; padding-top: 0; }
+  .step::before, .step:not(:first-child)::before, .step:nth-child(3)::before { top: 4px; inset-inline-start: -5px; }
+  .step:first-child { padding-inline-start: 22px; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .frow { grid-template-columns: 6.6em minmax(0, 1fr) 2.2em; }
+  .brief .row { grid-template-columns: 5.6em minmax(0, 1fr); }
+}
+</style>
+<script>document.documentElement.setAttribute('dir','rtl');document.documentElement.setAttribute('lang','he');</script>
+
+<div dir="rtl" lang="he">
+<a class="skip" href="#main">דלג לתוכן</a>
+
+<div class="spb" aria-hidden="true"><i id="spb"></i></div>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Lemon Squeeze, לראש הדף">
+      <svg class="brand-mark" viewBox="0 0 30 40" aria-hidden="true">
+        <path d="M21.2 0C9 2.6 0 10.6 0 21c0 10 9.5 18.5 29.3 17.6Z" fill="#FFD21A"/>
+        <path d="M8.9 12.1 23.6 19.9 8.9 28.5Z" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">lemon <b>squeeze</b></span>
+    </a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="#services">שירותים</a>
+      <a href="#process">איך עובדים</a>
+      <a href="#principles">עקרונות</a>
+      <a href="#faq">שאלות</a>
+      <a class="btn btn-primary btn-sm" href="#fit">קבעו פגישה</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="label">Performance advertising</span>
+        <h1>סוחטים <span class="mark">תוצאות</span><br>מכל שקל פרסום.</h1>
+        <p class="hero-sub">סוכנות פרסום לעסקי שירות, בכל הפלטפורמות: מגוגל ורשתות חברתיות ועד ChatGPT, Taboola ו-Outbrain. מודדים את מה שנכנס לעסק בסוף החודש: עסקאות והכנסות, לא עוד טופס לידים.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#fit">קבעו פגישה
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="#services">מה אנחנו עושים</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>חשבונות על שמכם</span>
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>דוח שבועי</span>
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>בלי חוזה שנתי</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="float f1" data-depth=".1" aria-hidden="true"><div class="float-in"><span class="fdot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3"/><path d="M4 16c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5"/></svg></span><div><b>ליד חדש</b><small>פנייה מגוגל, לפני רגע</small></div></div></div>
+        <div class="float f2" data-depth=".18" aria-hidden="true"><div class="float-in"><span class="fdot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v8H9l-4 3v-3H4z"/></svg></span><div><b>הודעת חימום נשלחה</b><small>וואטסאפ, אוטומטי</small></div></div></div>
+        <div class="float f3" data-depth=".06" aria-hidden="true"><div class="float-in"><span class="fdot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg></span><div><b>עסקה נסגרה</b><small>לקוח חדש</small></div></div></div>
+        <aside class="dash" aria-label="דוגמה ללוח מדידה של קמפיין">
+        <div class="dash-bar"><b>קמפיין: מרפאת שיניים</b><small>Example data</small></div>
+        <div class="dash-body">
+          <div class="kpis">
+            <div class="kpi"><small>עלות לפנייה</small><b>₪118</b><em>יעד: עד ₪120</em></div>
+            <div class="kpi"><small>לקוחות חדשים</small><b>21</b><em>יעד: 20</em></div>
+          </div>
+          <div>
+            <div class="funnel-title">מפנייה ללקוח</div>
+            <div class="funnel">
+              <div class="frow"><span>פניות</span><div class="bar"><i style="width:100%"></i></div><b>80</b></div>
+              <div class="frow"><span>שיחות שנענו</span><div class="bar"><i style="width:77.5%"></i></div><b>62</b></div>
+              <div class="frow"><span>פגישות שנקבעו</span><div class="bar"><i style="width:42.5%"></i></div><b>34</b></div>
+              <div class="frow"><span>לקוחות חדשים</span><div class="bar"><i class="hot" style="width:26.25%"></i></div><b>21</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-foot">הנתונים בלוח הם דוגמה להמחשה בלבד.</div>
+      </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHANNELS -->
+  <div class="channels">
+    <div class="wrap channels-row">
+      <p>מפרסמים בכל הפלטפורמות</p>
+      <ul class="logo-row" aria-label="ערוצים"><li><span class="logo"><span><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></span></span></li><li><span class="logo"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>YouTube</span></li><li><span class="logo"><svg viewBox="0 0 32 18" aria-hidden="true"><path d="M5 9c0-3.5 1.8-6.5 4.5-6.5 5 0 8 13 13 13 2.7 0 4.5-3 4.5-6.5s-1.8-6.5-4.5-6.5c-5 0-8 13-13 13C6.8 15.5 5 12.5 5 9z" fill="none" stroke="#0866FF" stroke-width="2.6" stroke-linejoin="round"/></svg><span style="color:#0866FF">Meta</span></span></li><li><span class="logo"><span class="tt">&#9834; TikTok</span></span></li><li><span class="logo"><span class="inl"><span style="color:#0A66C2">Linked</span><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#0A66C2"/><text x="10" y="15" font-family="Arial, sans-serif" font-weight="700" font-size="12.5" text-anchor="middle" fill="#fff">in</text></svg></span></span></li><li><span class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B0B0C"/><path d="M10 4.5l4.8 2.7v5.6L10 15.5l-4.8-2.7V7.2z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="1.7" fill="#fff"/></svg>ChatGPT Ads</span></li><li><span class="logo"><span style="color:#0A4EE4;font-size:1.05em">taboola</span></span></li><li><span class="logo">outbrain<i class="dot" aria-hidden="true"></i></span></li></ul>
+    </div>
+  </div>
+
+
+  <!-- DIFFERENCE -->
+  <section class="soft" id="difference">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">The difference</span>
+        <h2>אנחנו סופרים את הכסף שנכנס בסוף החודש.</h2>
+        <p>לא קליקים ולא עוד טופס לידים. מה שמעניין אותנו הוא כמה עסקאות נסגרו, כמה כסף נכנס לעסק, ושהלידים שמגיעים כבר מכירים אתכם.</p>
+      </div>
+      <div class="compare">
+        <div class="col col-them">
+          <h3>Typical agency</h3>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="#9A9DA3" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>דוח עם חשיפות, קליקים ולייקים</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="#9A9DA3" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>לידים לא מסוננים: הכול נכנס, גם מי שלא מתאים</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="#9A9DA3" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>חשבון מודעות על שם הסוכנות</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="#9A9DA3" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>חוזה שנתי, ושקט עד הדוח הבא</li>
+          </ul>
+        </div>
+        <div class="col col-us">
+          <h3>Lemon Squeeze</h3>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>דוח שמראה עסקאות וכסף שנכנס בסוף החודש</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>סינון וחימום של כל ליד, כדי שתדברו רק עם מי שמתאים</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>חשבונות המודעות על שמכם</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>תקופת ניסיון, ונשארים כי זה עובד</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD JOURNEY -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">The journey</span>
+        <h2>ככה ליד עובר אצלנו, מקליק ועד לקוח.</h2>
+        <p>כל שלב נמדד, וכל שלב מסנן החוצה את מי שלא מתאים.</p>
+      </div>
+      <div class="journey">
+        <ol class="j-steps">
+          <li class="j-step on"><span class="n">01</span><h3>המודעה</h3><p>הלקוח פוגש אתכם בגוגל, ברשתות, ב-ChatGPT או בכתבה, בדיוק ברגע שהוא מחפש פתרון.</p></li>
+          <li class="j-step"><span class="n">02</span><h3>הדף</h3><p>הוא מגיע לדף שמדבר על הבעיה שלו ומבקש ממנו פעולה אחת בלבד.</p></li>
+          <li class="j-step"><span class="n">03</span><h3>הסינון</h3><p>כמה שאלות קצרות מפרידות בין סקרנים ללקוחות שמתאימים לעסק ולשירות.</p></li>
+          <li class="j-step"><span class="n">04</span><h3>החימום</h3><p>הודעות ותזכורות אוטומטיות מחממות כל ליד, עד שהוא מכיר אתכם ומוכן לשיחה.</p></li>
+          <li class="j-step"><span class="n">05</span><h3>השיחה</h3><p>אתם מדברים רק עם מי שמתאים ומוכן, ולא מבזבזים זמן על כל טופס שנכנס.</p></li>
+          <li class="j-step"><span class="n">06</span><h3>העסקה</h3><p>ומודדים את מה שחשוב באמת: כמה עסקאות נסגרו וכמה כסף נכנס לעסק.</p><a class="btn btn-primary" href="#fit">בדקו אם אנחנו מתאימים</a></li>
+        </ol>
+
+        <div class="j-visual" aria-hidden="true">
+          <div class="j-card">
+            <div class="j-top">
+              <span class="j-av"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3"/><path d="M4 16c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5"/></svg></span>
+              <div><b>ליד לדוגמה</b><small>הדגמה, לא נתונים אמיתיים</small></div>
+              <span class="j-pill" id="jPill">1 / 6</span>
+            </div>
+            <div class="j-views">
+              <div class="j-view on">
+                <div class="jchips"><span class="jchip on">Google</span><span class="jchip">Meta</span><span class="jchip">ChatGPT</span><span class="jchip">Taboola</span></div>
+                <div class="jbox"><small>AD</small><div class="sk s1"></div><div class="sk s2"></div><div class="sk s3"></div></div>
+                <p class="jnote">מופיעים בדיוק כשהלקוח מחפש.</p>
+              </div>
+              <div class="j-view">
+                <div class="jbox"><small>LANDING PAGE</small><div class="sk s1"></div><div class="sk s2"></div><div class="sk s3"></div><span class="jbtn">קבעו שיחה</span></div>
+                <p class="jnote">דף אחד, בעיה אחת, פעולה אחת.</p>
+              </div>
+              <div class="j-view">
+                <div class="jchips"><span class="jchip on">סוג שירות מתאים</span><span class="jchip on">תקציב מתאים</span><span class="jchip no">לא בטווח השירות</span></div>
+                <div class="jbox"><small>QUALIFICATION</small><div class="sk s2"></div><div class="sk s3"></div></div>
+                <p class="jnote">רק מי שמתאים ממשיך הלאה.</p>
+              </div>
+              <div class="j-view">
+                <div class="jbubble a">תודה שפניתם. הנה מה שחשוב לדעת לפני שנדבר.</div>
+                <div class="jbubble b">מעולה, אשמח לשמוע עוד.</div>
+                <div class="jbubble a">שלחנו גם תזכורת ודוגמה למה שמחכה בפגישה.</div>
+                <p class="jnote">כל ליד מחומם עד שהוא מכיר אתכם.</p>
+              </div>
+              <div class="j-view">
+                <div class="jbig"><span class="fdot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l1.5 4-2 1.2a9 9 0 004.3 4.3L13 10.5l4 1.5v3a2 2 0 01-2 2A12 12 0 013 5a2 2 0 012-2z"/></svg></span><div><b>שיחה נקבעה</b><span>ליד מסונן ומחומם, מוכן לדבר</span></div></div>
+                <div class="jchips"><span class="jchip on">מתאים</span><span class="jchip on">מחומם</span></div>
+                <p class="jnote">מדברים רק עם מי שמוכן.</p>
+              </div>
+              <div class="j-view">
+                <div class="jbig"><span class="fdot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg></span><div><b>עסקה נסגרה</b><span>הכסף נכנס לעסק</span></div></div>
+                <div class="jbox"><small>END OF MONTH</small><div class="sk s1"></div><div class="sk s3"></div></div>
+                <p class="jnote">וזה המספר שאנחנו מודדים.</p>
+              </div>
+            </div>
+            <div class="j-track"><i id="jFill"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="soft" id="services">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Services</span>
+        <h2>כל החלקים שגורמים לטלפון לצלצל.</h2>
+        <p>חבילה מלאה או רק החלק שחסר. המודעה, הדף שאחריה והמענה ללקוח עובדים כמערכת אחת.</p>
+      </div>
+      <div class="bento">
+        <article class="card w6">
+          <div class="logos" role="img" aria-label="פרסום בגוגל"><span class="logo"><span><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></span></span><span class="logo"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>YouTube</span></div>
+          <h3>פרסום בגוגל</h3>
+          <p class="out">מי שמחפש אתכם, מוצא אתכם.</p>
+          <p>מודעות חיפוש, דיספליי ו-YouTube, עם דף ייעודי לכל שירות ותקציב שזז לפי מה שמביא פניות.</p>
+          
+        </article>
+        <article class="card w6">
+          <div class="logos" role="img" aria-label="פרסום ברשתות"><span class="logo"><svg viewBox="0 0 32 18" aria-hidden="true"><path d="M5 9c0-3.5 1.8-6.5 4.5-6.5 5 0 8 13 13 13 2.7 0 4.5-3 4.5-6.5s-1.8-6.5-4.5-6.5c-5 0-8 13-13 13C6.8 15.5 5 12.5 5 9z" fill="none" stroke="#0866FF" stroke-width="2.6" stroke-linejoin="round"/></svg><span style="color:#0866FF">Meta</span></span><span class="logo"><span class="tt">&#9834; TikTok</span></span><span class="logo"><span class="inl"><span style="color:#0A66C2">Linked</span><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#0A66C2"/><text x="10" y="15" font-family="Arial, sans-serif" font-weight="700" font-size="12.5" text-anchor="middle" fill="#fff">in</text></svg></span></span></div>
+          <h3>פרסום ברשתות</h3>
+          <p class="out">מגיעים ללקוח לפני שהתחיל לחפש.</p>
+          <p>פייסבוק, אינסטגרם, טיקטוק ולינקדאין, עם קריאייטיב שנבדק מול קהל אמיתי.</p>
+          
+        </article>
+        <article class="card">
+          <div class="logos" role="img" aria-label="פרסום ב-ChatGPT"><span class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B0B0C"/><path d="M10 4.5l4.8 2.7v5.6L10 15.5l-4.8-2.7V7.2z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="1.7" fill="#fff"/></svg>ChatGPT Ads</span></div>
+          <h3>פרסום ב-ChatGPT</h3>
+          <p class="out">להופיע בתשובה, ברגע שהלקוח מתאר את הבעיה.</p>
+          <p>מודעות בתוך השיחה עם ChatGPT, בערוץ שבו אנשים שואלים שאלות לפני שהם מחליטים. מודדים עד פנייה, כמו בכל ערוץ אחר.</p>
+          
+        </article>
+        <article class="card">
+          <div class="logos" role="img" aria-label="פרסום נייטיב: Taboola ו-Outbrain"><span class="logo"><span style="color:#0A4EE4;font-size:1.05em">taboola</span></span><span class="logo">outbrain<i class="dot" aria-hidden="true"></i></span></div>
+          <h3>פרסום נייטיב: Taboola ו-Outbrain</h3>
+          <p class="out">מגיעים ללקוח בזמן שהוא קורא.</p>
+          <p>מודעות בתוך כתבות ואתרי חדשות ותוכן. בונים ביקוש לפני שהחיפוש מתחיל, ומודדים עד פנייה.</p>
+          
+        </article>
+        <article class="card">
+          <div class="logos" role="img" aria-label="קידום בגוגל ובמנועי AI"><span class="logo"><span><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></span></span><span class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B0B0C"/><path d="M10 4.5l4.8 2.7v5.6L10 15.5l-4.8-2.7V7.2z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="1.7" fill="#fff"/></svg>ChatGPT</span><span class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><defs><linearGradient id="gemG" x1="0" y1="0" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#4285F4"/><stop offset=".55" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs><path d="M10 0C10 5.5 14.5 10 20 10 14.5 10 10 14.5 10 20 10 14.5 5.5 10 0 10 5.5 10 10 5.5 10 0z" fill="url(#gemG)"/></svg>Gemini</span></div>
+          <h3>קידום בגוגל ובמנועי AI</h3>
+          <p class="out">להופיע גם כשהלקוח שואל את ChatGPT.</p>
+          <p>תוכן שעונה על מה שאנשים באמת מחפשים, כדי שגוגל ומודלי השפה ימליצו עליכם.</p>
+          <ul class="tags"><li>SEO</li><li>GSO</li></ul>
+        </article>
+        <article class="card">
+          
+          <h3>אתרים ודפי נחיתה</h3>
+          <p class="out">דף שנבנה כדי שיתקשרו אליו.</p>
+          <p>עמוד לכל שירות, טעינה מהירה ומדידה מהיום הראשון, עם בדיקות A/B.</p>
+          <ul class="tags"><li>Design</li><li>Dev</li><li>A/B</li></ul>
+        </article>
+        <article class="card">
+          <div class="logos" role="img" aria-label="משפכי סינון וחימום לידים"><span class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#25D366"/><path d="M10 4.6a5.4 5.4 0 00-4.6 8.2L4.7 15.4l2.7-.7A5.4 5.4 0 1010 4.6z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.3 7.8c.2 1.6 1.4 3 3.1 3.5l.9-.9-1.1-.7-.5.4c-.7-.3-1.1-.8-1.4-1.4l.4-.5-.6-1.2z" fill="#fff"/></svg>WhatsApp</span></div>
+          <h3>משפכי סינון וחימום לידים</h3>
+          <p class="out">לא כל ליד שווה שיחה. אנחנו בוחרים את מי שמתאים לכם.</p>
+          <p>בונים משפך עם סינון עמוק: שאלות, מסלולי חימום והודעות אוטומטיות שמפרידות בין סקרנים ללקוחות אמיתיים. כל ליד מחומם לפני השיחה ומגיע כשהוא כבר מכיר אתכם. אתם מדברים רק עם מי שמתאים לעסק ולשירות.</p>
+          <ul class="tags"><li>Qualification</li><li>Nurturing</li><li>CRM</li></ul>
+        </article>
+        <article class="card w6">
+          
+          <h3>מיתוג וסטוריטלינג</h3>
+          <p class="out">מסר אחד שאנשים זוכרים.</p>
+          <p>מגדירים במה אתם שונים ומספרים את זה בטקסט, בעיצוב ובווידאו קצר, באותו קול בכל מקום.</p>
+          <ul class="tags"><li>Positioning</li><li>Identity</li><li>Video</li></ul>
+        </article>
+        <article class="card w6">
+          
+          <h3>ליווי עסקי ואימוני מכירות</h3>
+          <p class="out">פרסום מביא שיחה. מכירה טובה סוגרת אותה.</p>
+          <p>עובדים גם על השיחה עם הליד ועל התמחור, כי שם הכסף נסגר או הולך לאיבוד.</p>
+          <ul class="tags"><li>Sales</li><li>Pricing</li><li>Consulting</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">How we work</span>
+        <h2>ארבעה שלבים, בלי הפתעות.</h2>
+        <p>בכל רגע אתם יודעים איפה אנחנו נמצאים, כמה הושקע וכמה זה הביא.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="n">01</span><h3>היכרות ובריף</h3><p>שיחה על העסק והיעדים. יוצאים עם בריף כתוב ומספר אחד למדוד מולו.</p></li>
+        <li class="step"><span class="n">02</span><h3>תוכנית על דף אחד</h3><p>ערוצים, תקציב ולוח זמנים, מאושרים לפני שמתחילים.</p></li>
+        <li class="step"><span class="n">03</span><h3>השקה בקטן</h3><p>בדיקות קטנות קודם, ומגדילים תקציב רק על מה שעובד.</p></li>
+        <li class="step"><span class="n">04</span><h3>מדידה ושיפור</h3><p>דוח שבועי, סיכום חודשי, וכל לקח חוזר אל הקמפיין הבא.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- BRIEF -->
+  <section class="soft">
+    <div class="wrap brief-grid">
+      <div>
+        <span class="label">Campaign brief</span>
+        <div class="head" style="margin:0">
+          <h2>כל קמפיין מתחיל בדף אחד.</h2>
+          <p>לפני שמוציאים שקל, כותבים מה היעד, כמה מותר לשלם על פנייה ואיך נדע שזה עבד. אם אי אפשר למלא את הדף, עוד לא מוכנים להתחיל.</p>
+        </div>
+      </div>
+      <aside class="brief" aria-label="דוגמה לבריף קמפיין">
+        <div class="dash-bar"><b>בריף קמפיין</b><small>Example</small></div>
+        <dl>
+          <div class="row"><dt>עסק</dt><dd>מרפאת שיניים באזור המרכז</dd></div>
+          <div class="row"><dt>יעד</dt><dd><span class="goal">20 לקוחות חדשים בחודש</span></dd></div>
+          <div class="row"><dt>עלות לפנייה</dt><dd>עד ₪120</dd></div>
+          <div class="row"><dt>ערוצים</dt><dd>Google, Meta, דף נחיתה ייעודי</dd></div>
+          <div class="row"><dt>מדידה</dt><dd>דוח שבועי: עלות לפנייה, עסקאות והכנסה</dd></div>
+        </dl>
+        <div class="dash-foot">הנתונים בדוגמה הם להמחשה בלבד.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section id="principles">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Principles</span>
+        <h2>כללי עבודה שלא משתנים.</h2>
+        <p>סוכנות חדשה צריכה להרוויח אמון. לכן את הכללים כתבנו מראש.</p>
+      </div>
+      <div class="principles">
+        <article class="principle"><h3>החשבונות שלכם, על שמכם</h3><p>חשבונות המודעות רשומים על שם העסק. רואים כל שקל, ותמיד אפשר לקחת הכול ולהמשיך הלאה.</p></article>
+        <article class="principle"><h3>מי שמוכר הוא מי שמבצע</h3><p>מי שמציג לכם את התוכנית הוא מי שמריץ אותה. אין העברה לג׳וניור אחרי החתימה.</p></article>
+        <article class="principle"><h3>בלי חוזה שנתי</h3><p>מתחילים בתקופת ניסיון. אם זה עובד, נשארים.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="soft" id="faq">
+    <div class="wrap faq-grid">
+      <div class="head" style="margin:0">
+        <span class="label">FAQ</span>
+        <h2>שאלות שכדאי לשאול לפני שמתחילים.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>לאילו עסקים אתם מתאימים?</summary>
+          <p>לעסקי שירות שהלקוחות מגיעים אליהם דרך פנייה: טלפון, וואטסאפ או טופס. מרפאות, משרדים, קליניקות, בעלי מקצוע ויועצים.</p>
+        </details>
+        <details>
+          <summary>כמה עולה לעבוד איתכם?</summary>
+          <p>זה תלוי בהיקף ובערוצים. אחרי שיחת ההיכרות מקבלים הצעה כתובה ומפורטת, לפני שמשלמים משהו.</p>
+        </details>
+        <details>
+          <summary>מה לגבי תקציב המודעות?</summary>
+          <p>הוא נפרד משכר הסוכנות ומשולם ישירות לגוגל ולמטא מהחשבון שלכם.</p>
+        </details>
+        <details>
+          <summary>תוך כמה זמן רואים תוצאות?</summary>
+          <p>בפרסום ממומן מקבלים נתונים כבר בימים הראשונים ומחדדים לפיהם. קידום אורגני לוקח חודשים. את לוח הזמנים קובעים בבריף.</p>
+        </details>
+        <details>
+          <summary>צריך להתחייב לתקופה ארוכה?</summary>
+          <p>לא. מתחילים בתקופת ניסיון ומחליטים להמשיך לפי מה שראיתם.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <span class="label">Get in touch</span>
+          <h2 style="margin-top:14px">יש עסק ויש יעד? נשמע על זה.</h2>
+          <p class="lead">ספרו בכמה מילים על העסק ומה אתם רוצים להשיג. נחזור אליכם תוך יום עסקים עם כיוון ראשוני, בלי עלות.</p>
+          <a class="btn btn-primary" href="#fit" style="margin-top:22px">קבעו פגישה</a>
+          <div class="contact-direct">
+            <div class="item"><span class="k">אימייל</span><span class="v ltr" id="mailText">lemonsqueeze.group@gmail.com</span><button class="copy" type="button" data-copy="email">העתקה</button></div>
+          </div>
+        </div>
+        <form class="form" id="contactForm" novalidate>
+          <div class="field"><label for="name">שם מלא</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="phone">טלפון</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
+          <div class="field"><label for="biz">שם העסק או התחום</label><input id="biz" name="biz" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="msg">מה היעד?</label><textarea id="msg" name="msg" placeholder="למשל: להגדיל פניות חדשות ב-30% בחצי השנה הקרובה"></textarea></div>
+          <button class="btn btn-primary" type="submit">הכינו את הפנייה</button>
+          <p class="form-note" id="formNote" role="status">הפנייה תופיע כאן, ואפשר לשלוח אותה במייל.</p>
+          <div class="form-out" id="formOut" hidden>
+            <label for="outText" class="form-note" style="font-weight:600;color:var(--ink)">הפנייה שלכם</label>
+            <textarea id="outText" readonly></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button class="copy" type="button" id="copyOut">העתקת הפנייה</button>
+              <a class="copy" id="mailOut" href="#">פתיחה באימייל</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="fab" id="fab" href="#fit"><span class="pulse"></span>קבעו פגישה<small>5 שאלות קצרות</small></a>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a class="brand" href="#top" aria-label="Lemon Squeeze, לראש הדף">
+      <svg class="brand-mark" viewBox="0 0 30 40" aria-hidden="true" style="width:16px;height:21px">
+        <path d="M21.2 0C9 2.6 0 10.6 0 21c0 10 9.5 18.5 29.3 17.6Z" fill="#FFD21A"/>
+        <path d="M8.9 12.1 23.6 19.9 8.9 28.5Z" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word" style="font-size:1.1rem">lemon <b>squeeze</b></span>
+    </a>
+    <span>© 2026 Lemon Squeeze. כל הזכויות שמורות.</span>
+  </div>
+</footer>
+
+<script>
+/* עדכנו כאן את פרטי הקשר האמיתיים. */
+var CONFIG = { email: 'lemonsqueeze.group@gmail.com' };
+
+/* כתובת מערכת הלידים (Google Apps Script). משאירים ריק עד שמגדירים אותה. */
+var LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzU_fpcodUBdHFzz-KY7klmY0H5EUM2QSCbkB-u2pnCHYQyIFY_E0OQO1b2r2c5AvHIXw/exec';
+function sendLead(payload, onOk, onFail) {
+  if (!LEADS_ENDPOINT) { onFail(); return; }
+  fetch(LEADS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j && j.ok) onOk(); else onFail(); })
+    .catch(function () { onFail(); });
+}
+
+(function () {
+  document.getElementById('mailText').textContent = CONFIG.email;
+  if (LEADS_ENDPOINT) {
+    document.querySelector('#contactForm button[type=submit]').textContent = 'שליחה';
+    document.getElementById('formNote').textContent = 'הפרטים נשמרים אצלנו רק כדי לחזור אליכם.';
+  }
+
+  function copyText(text, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = 'הועתק'; setTimeout(function () { btn.textContent = t; }, 1600); };
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () { copyText(CONFIG.email, b); });
+  });
+
+  var form = document.getElementById('contactForm');
+  var note = document.getElementById('formNote');
+  var out = document.getElementById('formOut');
+  var outText = document.getElementById('outText');
+  var mailOut = document.getElementById('mailOut');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim(), phone = form.phone.value.trim();
+    if (!name || !phone) { note.textContent = 'נא למלא שם וטלפון כדי שנוכל לחזור אליכם.'; (name ? form.phone : form.name).focus(); return; }
+    if (LEADS_ENDPOINT) {
+      var sbtn = form.querySelector('button[type=submit]'); sbtn.disabled = true; note.textContent = 'שולחים...';
+      sendLead({ source: 'טופס יצירת קשר', name: name, phone: phone, biz: form.biz.value.trim(), goal: form.msg.value.trim() },
+        function () { note.textContent = 'הפנייה נשלחה. נחזור אליכם תוך יום עסקים.'; form.reset(); sbtn.disabled = false; },
+        function () { sbtn.disabled = false; note.textContent = 'לא הצלחנו לשלוח. אפשר לשלוח לנו מייל לכתובת ' + CONFIG.email + '.'; });
+      return;
+    }
+    var body = 'שם: ' + name + '\nטלפון: ' + phone + '\nעסק: ' + form.biz.value.trim() + '\nיעד: ' + form.msg.value.trim();
+    outText.value = body;
+    out.hidden = false;
+    mailOut.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('פנייה מהאתר: ' + name) + '&body=' + encodeURIComponent(body);
+    note.textContent = 'הפנייה מוכנה, אבל עוד לא נשלחה. העתיקו אותה ושלחו לכתובת ' + CONFIG.email + ', או פתחו אותה באימייל.';
+  });
+  document.getElementById('copyOut').addEventListener('click', function () { copyText(outText.value, this); });
+})();
+</script>
+
+<!-- FIT QUESTIONNAIRE (opens at #fit) -->
+<div class="fit" id="fit" hidden role="dialog" aria-modal="true" aria-label="שאלון התאמה לפני פגישה">
+  <div class="fit-head">
+    <div class="wrap row">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 30 40"><path d="M21.2 0C9 2.6 0 10.6 0 21c0 10 9.5 18.5 29.3 17.6Z" fill="#0B0B0C"/><path d="M8.9 12.1 23.6 19.9 8.9 28.5Z" fill="#FFD21A" stroke="#FFD21A" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="fit-who"><b>lemon squeeze</b><small>בדיקת התאמה, פחות מדקה</small></div>
+      <button class="fit-close" type="button" id="fitClose" aria-label="סגירה וחזרה לדף">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </div>
+    <div class="fit-progress" aria-hidden="true"><i id="fitBar"></i></div>
+  </div>
+  <div class="fit-thread" id="fitThread" role="log" aria-live="polite" aria-label="השיחה">
+    <div class="fit-thread-in" id="fitThreadIn"></div>
+  </div>
+  <div class="fit-tray" id="fitTray" hidden></div>
+</div>
+
+<script>
+(function () {
+  var el = document.getElementById('fit');
+  if (!el) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var thread = $('fitThread'), inner = $('fitThreadIn'), tray = $('fitTray'), barEl = $('fitBar');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* אפשר לערוך כאן את השאלות, האפשרויות והניסוחים. */
+  var S = [
+    { id: 'start', kind: 'chips', sum: false, bot: ['שלום! נעים מאוד!', 'הבוט שלנו ישמח לשאול אותך מספר שאלות להתאמה לשירותים שלנו.', 'זמן מילוי השאלון: כ-30 שניות. שנתחיל?'],
+      options: [['go', 'יאללה נתחיל']] },
+    { id: 'role', kind: 'chips', sum: 'תפקיד', bot: ['האם את\\ה הבעלים של החברה\\עסק?'], options: [
+      ['owner', 'אני הבעלים'], ['marketing', 'אני מנהל השיווק או מייצג את העסק']] },
+    { id: 'offer', kind: 'chips', sum: 'מוכרים', bot: ['האם אתם נותנים שירותים או מוכרים מוצרים?'], options: [
+      ['services', 'שירותים'], ['products', 'מוצרים']] },
+    { id: 'avg', kind: 'chips', sum: 'שווי ממוצע', bot: function (a) { return [a.offer === 'products' ? 'מה השווי הממוצע של המוצרים שאתם מוכרים?' : 'מה השווי הממוצע של השירותים שאתם מוכרים?']; }, options: [
+      ['1500', 'עד 1,500 ש"ח'], ['3000', 'עד 3,000 ש"ח'], ['5000', 'עד 5,000 ש"ח'], ['5000p', 'מעל 5,000 ש"ח']] },
+    { id: 'sales', kind: 'chips', sum: 'איש מכירות', bot: ['האם יש בעסק איש מכירות?'], options: [['yes', 'כן'], ['no', 'לא']] },
+    { id: 'adexp', kind: 'chips', sum: 'ניסיון בפרסום ממומן', bot: ['האם יש לכם ניסיון עם פרסום ממומן בדיגיטל?'], options: [['yes', 'כן'], ['no', 'לא']] },
+    { id: 'leads', kind: 'chips', sum: 'לידים בחודש', bot: ['כמה לידים תשאפו לקבל כל חודש?'], options: [
+      ['20', 'עד 20'], ['50', 'עד 50'], ['100', 'עד 100'], ['200', 'עד 200'], ['200p', 'מעל 200']] },
+    { id: 'budget', kind: 'chips', sum: 'תקציב פרסום', bot: ['מה תקציב הפרסום שלך?'], options: [
+      ['3000', 'עד 3,000'], ['5000', 'עד 5,000'], ['10000', 'עד 10,000'], ['20000', 'עד 20,000'], ['50000', 'עד 50,000'], ['50000p', 'מעל 50,000']] },
+    { id: 'name', kind: 'text', sum: 'שם', bot: ['מעולה, כמעט סיימנו.', 'איך קוראים לכם?'], ph: 'שם מלא', label: 'שם מלא', ac: 'name' },
+    { id: 'phone', kind: 'tel', sum: 'טלפון', bot: function (a) { return ['נעים להכיר, ' + a.name + '.', 'מה מספר הטלפון, כדי שנחזור אליכם?']; }, ph: 'מספר טלפון', label: 'מספר טלפון', ac: 'tel' },
+    { id: 'biz', kind: 'text', sum: 'עסק', optional: true, empty: 'בלי שם עסק', bot: ['ואיך קוראים לעסק?'], ph: 'שם העסק', label: 'שם העסק', ac: 'organization' },
+    { id: 'time', kind: 'chips', sum: 'זמן נוח לשיחה', bot: ['ומתי הכי נוח שנתקשר?'], options: [
+      ['any', 'אין העדפה'], ['am', 'בוקר'], ['noon', 'צהריים'], ['pm', 'אחר הצהריים']] }
+  ];
+  S.forEach(function (s) { if (s.options) { s.map = {}; s.options.forEach(function (o) { s.map[o[0]] = o[1]; }); } });
+
+  var state, token = 0, cameFromPage = false, lastFocus = null;
+  function reset() { state = { i: 0, ans: {}, finished: false }; }
+  reset();
+
+  function display(s) {
+    var a = state.ans[s.id];
+    if (s.kind === 'multi') return a.map(function (v) { return s.map[v]; }).join(', ');
+    if (s.kind === 'chips') return s.map[a];
+    return a || s.empty || '';
+  }
+  function botMsgs(s) { return typeof s.bot === 'function' ? s.bot(state.ans) : s.bot; }
+  function isGood() { var a = state.ans; return a.offer === 'services' && a.budget !== '3000'; }
+  function buildMessage() {
+    var a = state.ans, lines = ['בקשה לקביעת פגישה, שאלון התאמה', ''];
+    S.forEach(function (s) { if (s.sum) lines.push(s.sum + ': ' + display(s)); });
+    lines.push('', 'התאמה ראשונית: ' + (isGood() ? 'גבוהה' : 'לבדיקה בפגישה'));
+    return lines.join('\n');
+  }
+
+  function scrollDown() { thread.scrollTop = thread.scrollHeight; }
+  function push(item, anim) {
+    var node;
+    if (typeof item === 'function') node = item();
+    else {
+      var text = typeof item === 'string' ? item : item.text;
+      node = document.createElement('p'); node.className = 'msg bot' + (item.cls ? ' ' + item.cls : ''); node.textContent = text;
+    }
+    if (anim) node.classList.add('new');
+    inner.appendChild(node); scrollDown(); return node;
+  }
+  function addMe(k, anim) {
+    var s = S[k], b = document.createElement('button'), t = display(s);
+    b.type = 'button'; b.className = 'msg me' + (anim ? ' new' : '');
+    b.setAttribute('aria-label', 'שינוי התשובה: ' + t);
+    var span = document.createElement('span'); span.textContent = t;
+    var ed = document.createElement('span'); ed.className = 'edit'; ed.textContent = 'שינוי';
+    b.appendChild(span); b.appendChild(ed);
+    b.addEventListener('click', function () { rebuild(k, false); });
+    inner.appendChild(b); scrollDown();
+  }
+  function typingEl() {
+    var t = document.createElement('div'); t.className = 'typing'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<i></i><i></i><i></i>';
+    inner.appendChild(t); scrollDown(); return t;
+  }
+  function play(list, animate, done) {
+    var my = token, k = 0;
+    (function next() {
+      if (my !== token) return;
+      if (k >= list.length) { done(); return; }
+      var item = list[k++];
+      if (!animate || reduce) { push(item, false); next(); return; }
+      var t = typingEl(), len = typeof item === 'string' ? item.length : 40;
+      setTimeout(function () { if (my !== token) return; t.remove(); push(item, true); next(); }, 420 + Math.min(len, 60) * 7);
+    })();
+  }
+  function progress() { barEl.style.width = Math.round(Math.min(state.i, S.length) / S.length * 100) + '%'; }
+
+  function doneMsgs() {
+    var good = isGood();
+    return [
+      'תודה, ' + state.ans.name + '.',
+      { text: good ? 'נראה שיש התאמה טובה. ממה שסיפרתם, יש לנו מה לעשות ביחד.' : 'יש כמה דברים שנרצה לבדוק יחד בפגישה, כדי להבין מה נכון לעסק שלכם. זה לא אומר שאין התאמה: עצם הפנייה מעידה על רצון אמיתי להעלות את העסק לגבהים שמגיעים לו, ואנחנו רוצים לעזור לכם להגיע לשם.', cls: 'verdict' },
+      function () {
+        var card = document.createElement('div'); card.className = 'msg bot card';
+        var dl = document.createElement('dl'); dl.className = 'sum';
+        S.forEach(function (s) {
+          if (!s.sum) return;
+          var row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+          dt.textContent = s.sum; dd.textContent = display(s); row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+        });
+        card.appendChild(dl); return card;
+      },
+      LEADS_ENDPOINT ? 'לאן נוח לכם לשלוח אלינו את הפרטים? אפשר ישירות מכאן או באימייל. הפרטים עוד לא נשלחו, והם יישמרו אצלנו רק כדי לחזור אליכם.' : 'לאן נוח לכם לשלוח אלינו את הפרטים? כדי שנחזור אליכם עם מועד לפגישה, שלחו לנו את התשובות באימייל. הן עוד לא נשלחו לשום מקום.'
+    ];
+  }
+
+  function playStep(animate) {
+    tray.hidden = true;
+    var list = state.i >= S.length ? doneMsgs() : botMsgs(S[state.i]);
+    play(list, animate, renderTray);
+  }
+  function rebuild(i, animate) {
+    token++; state.i = i; state.finished = false; inner.innerHTML = ''; progress();
+    for (var k = 0; k < i; k++) { botMsgs(S[k]).forEach(function (m) { push(m, false); }); addMe(k, false); }
+    playStep(animate);
+  }
+  function submit(v) {
+    var s = S[state.i]; token++; tray.hidden = true;
+    state.ans[s.id] = v; addMe(state.i, true); state.i++; progress();
+    if (state.i >= S.length) state.finished = true;
+    playStep(true);
+  }
+
+  function chip(label, cls) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (cls ? ' ' + cls : ''); b.textContent = label; return b; }
+  function renderTray() {
+    var i = state.i, s = S[i], box = document.createElement('div'); box.className = 'fit-tray-in';
+    var err = document.createElement('p'); err.className = 'fit-err'; err.setAttribute('role', 'alert');
+    var focusEl = null;
+
+    if (i >= S.length) {
+      var acts = document.createElement('div'); acts.className = 'done-actions';
+      var msg = buildMessage();
+      var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn btn-secondary'; cp.textContent = 'העתקת התשובות';
+      cp.addEventListener('click', function () {
+        var ok = function () { var t = cp.textContent; cp.textContent = 'הועתק'; setTimeout(function () { cp.textContent = t; }, 1600); };
+        var fb = function () { var ta = document.createElement('textarea'); ta.value = msg; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (x) {} document.body.removeChild(ta); };
+        try { navigator.clipboard.writeText(msg).then(ok, fb); } catch (x) { fb(); }
+      });
+      var ml = document.createElement('a'); ml.className = 'btn btn-secondary'; ml.textContent = 'שליחה באימייל';
+      ml.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('בקשה לפגישה: ' + state.ans.name) + '&body=' + encodeURIComponent(msg);
+      if (LEADS_ENDPOINT) {
+        var sd = document.createElement('button'); sd.type = 'button'; sd.className = 'btn btn-primary'; sd.textContent = 'שליחת הפרטים';
+        sd.addEventListener('click', function () {
+          sd.disabled = true; sd.textContent = 'שולחים...'; err.textContent = '';
+          var lead = { source: 'שאלון התאמה', fit: isGood() ? 'גבוהה' : 'לבדיקה בפגישה' };
+          S.forEach(function (q) { if (q.sum && state.ans[q.id] !== undefined) lead[q.id] = display(q); });
+          sendLead(lead,
+            function () { sd.textContent = 'הפרטים נשלחו'; err.textContent = 'תודה! נחזור אליכם בהקדם.'; },
+            function () { sd.disabled = false; sd.textContent = 'שליחת הפרטים'; err.textContent = 'לא הצלחנו לשלוח. אפשר לשלוח באימייל.'; });
+        });
+        acts.appendChild(sd);
+      }
+            acts.appendChild(cp); acts.appendChild(ml); box.appendChild(acts);
+    } else if (s.kind === 'chips') {
+      var wrap = document.createElement('div'); wrap.className = 'chips';
+      s.options.forEach(function (o) {
+        var c = chip(o[1], state.ans[s.id] === o[0] ? 'picked' : '');
+        c.addEventListener('click', function () { submit(o[0]); });
+        wrap.appendChild(c);
+      });
+      box.appendChild(wrap);
+    } else if (s.kind === 'multi') {
+      var sel = (state.ans[s.id] || []).slice(), wrap2 = document.createElement('div'); wrap2.className = 'chips';
+      s.options.forEach(function (o) {
+        var c = chip(o[1]); c.setAttribute('aria-pressed', sel.indexOf(o[0]) > -1 ? 'true' : 'false');
+        c.addEventListener('click', function () {
+          var on = sel.indexOf(o[0]) > -1;
+          if (on) sel.splice(sel.indexOf(o[0]), 1);
+          else { if (o[0] === s.exclusive) sel.length = 0; else if (sel.indexOf(s.exclusive) > -1) sel.splice(sel.indexOf(s.exclusive), 1); sel.push(o[0]); }
+          wrap2.querySelectorAll('.chip').forEach(function (b, n) { b.setAttribute('aria-pressed', sel.indexOf(s.options[n][0]) > -1 ? 'true' : 'false'); });
+          err.textContent = '';
+        });
+        wrap2.appendChild(c);
+      });
+      var go = document.createElement('button'); go.type = 'button'; go.className = 'btn btn-primary'; go.textContent = 'המשך';
+      go.addEventListener('click', function () { if (!sel.length) { err.textContent = 'בחרו לפחות אפשרות אחת.'; return; } submit(sel.slice()); });
+      box.appendChild(wrap2); box.appendChild(go);
+    } else {
+      var f = document.createElement('form'); f.className = 'tray-row'; f.noValidate = true;
+      var inp = document.createElement('input'); inp.className = 'tray-input'; inp.type = s.kind === 'tel' ? 'tel' : 'text';
+      inp.placeholder = s.ph; inp.setAttribute('aria-label', s.label); inp.autocomplete = s.ac || 'off'; inp.value = state.ans[s.id] || '';
+      if (s.kind === 'tel') { inp.inputMode = 'tel'; inp.dir = 'ltr'; inp.style.textAlign = 'right'; }
+      var sb = document.createElement('button'); sb.type = 'submit'; sb.className = 'send'; sb.setAttribute('aria-label', 'שליחה');
+      sb.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>';
+      f.appendChild(inp); f.appendChild(sb);
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); var v = inp.value.trim();
+        if (s.id === 'name' && !v) { err.textContent = 'איך קוראים לכם?'; inp.focus(); return; }
+        if (s.kind === 'tel' && v.replace(/\D/g, '').length < 7) { err.textContent = 'נא להזין מספר טלפון תקין.'; inp.focus(); return; }
+        submit(v);
+      });
+      box.appendChild(f); focusEl = inp;
+      if (s.optional) { var sk = chip('דלגו', 'ghost'); sk.addEventListener('click', function () { submit(''); }); var w3 = document.createElement('div'); w3.className = 'chips'; w3.appendChild(sk); box.appendChild(w3); }
+    }
+    box.appendChild(err);
+    var meta = document.createElement('div'); meta.className = 'tray-meta';
+    if (i > 0) {
+      var bk = document.createElement('button'); bk.type = 'button'; bk.className = 'linkbtn';
+      bk.textContent = i >= S.length ? 'חזרה לעריכת התשובות' : 'חזרה לשאלה הקודמת';
+      bk.addEventListener('click', function () { rebuild(i - 1, false); });
+      meta.appendChild(bk);
+    }
+    if (meta.children.length) box.appendChild(meta);
+    tray.replaceChildren(box); tray.hidden = false; scrollDown();
+    if (focusEl) focusEl.focus({ preventScroll: true });
+  }
+
+  /* פתיחה וסגירה לפי הכתובת (#fit) */
+  var covered = document.querySelectorAll('.site-header, main, .site-footer, .fab, .spb');
+  function setInert(on) { covered.forEach(function (n) { if (on) n.setAttribute('inert', ''); else n.removeAttribute('inert'); }); }
+  function route() {
+    var open = location.hash === '#fit';
+    if (open && el.hidden) {
+      lastFocus = document.activeElement;
+      if (state.finished) reset();
+      el.hidden = false; setInert(true); document.documentElement.classList.add('fit-open');
+      rebuild(state.i, state.i === 0);
+      $('fitClose').focus({ preventScroll: true });
+    } else if (!open && !el.hidden) {
+      token++; el.hidden = true; setInert(false); document.documentElement.classList.remove('fit-open');
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (x) {} }
+    }
+  }
+  function close() { if (cameFromPage) { cameFromPage = false; history.back(); } else { location.hash = '#top'; } }
+  window.addEventListener('hashchange', function () { if (location.hash === '#fit') cameFromPage = true; route(); });
+  $('fitClose').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) close(); });
+  route();
+})();
+</script>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var spb = $('spb'), fab = $('fab'), hero = document.querySelector('.hero'), contact = $('contact');
+  var floats = hero ? [].slice.call(hero.querySelectorAll('[data-depth]')) : [];
+  var mx = 0, my = 0, ticking = false;
+
+  /* הצגת הפסקה: המילים נדלקות לפי הגלילה */
+  var sc = $('scrub'), words = [];
+  if (sc) {
+    sc.textContent.trim().split(/\s+/).forEach(function (w) {
+      var s = document.createElement('span'); s.textContent = w; sc.appendChild(document.createTextNode('')); words.push(s);
+    });
+    sc.textContent = '';
+    words.forEach(function (s, i) { sc.appendChild(s); if (i < words.length - 1) sc.appendChild(document.createTextNode(' ')); });
+    sc.classList.add('on');
+  }
+
+  /* מסע הליד */
+  var steps = [].slice.call(document.querySelectorAll('.j-step')), views = [].slice.call(document.querySelectorAll('.j-view'));
+  var fill = $('jFill'), pill = $('jPill');
+  function setStep(n) {
+    steps.forEach(function (s, i) { s.classList.toggle('on', i === n); s.classList.toggle('past', i < n); });
+    views.forEach(function (v, i) { v.classList.toggle('on', i === n); });
+    if (fill) fill.style.width = ((n + 1) / steps.length * 100) + '%';
+    if (pill) pill.textContent = (n + 1) + ' / ' + steps.length;
+  }
+  var io = null;
+  function buildObserver() {
+    if (!steps.length || !('IntersectionObserver' in window)) return;
+    if (io) io.disconnect();
+    var vh = window.innerHeight, vis = document.querySelector('.j-visual');
+    var covered = (window.innerWidth <= 960 && vis) ? 72 + vis.offsetHeight : 0;
+    var top = Math.max(0, Math.round((covered + vh) / 2 - 40)), bottom = Math.max(0, Math.round(vh - (top + 80)));
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setStep(steps.indexOf(e.target)); });
+    }, { rootMargin: '-' + top + 'px 0px -' + bottom + 'px 0px' });
+    steps.forEach(function (st) { io.observe(st); });
+  }
+  buildObserver();
+  window.addEventListener('resize', buildObserver);
+  setStep(0);
+
+  function update() {
+    ticking = false;
+    var sy = window.pageYOffset || document.documentElement.scrollTop, vh = window.innerHeight;
+    var max = document.documentElement.scrollHeight - vh;
+    if (spb) spb.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, sy / max)) : 0) + ')';
+    if (fab && hero) {
+      var cr = contact ? contact.getBoundingClientRect() : null;
+      var overContact = cr && cr.top < vh * 0.85 && cr.bottom > 0;
+      fab.classList.toggle('on', sy > hero.offsetHeight * 0.75 && !overContact && location.hash !== '#fit');
+    }
+    if (sc && words.length) {
+      var r = sc.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.55)));
+      var n = Math.round(p * words.length);
+      words.forEach(function (w, i) { w.classList.toggle('lit', i < n); });
+    }
+    if (!reduce && floats.length) {
+      var stacked = window.innerWidth <= 960;
+      var hs = Math.min(Math.max(sy, 0), 500);
+      floats.forEach(function (f) {
+        var d = parseFloat(f.getAttribute('data-depth')) || 0;
+        f.style.setProperty('--tx', stacked ? '0px' : (mx * d * 60).toFixed(1) + 'px');
+        f.style.setProperty('--ty', stacked ? '0px' : (-hs * d * 0.2 + my * d * 50).toFixed(1) + 'px');
+      });
+    }
+  }
+  function req() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  window.addEventListener('hashchange', req);
+  if (hero && !reduce) {
+    hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = hero.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; req();
+    });
+  }
+
+  /* זרקור על כרטיסי השירותים */
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  update();
+})();
+</script>
+</div>
+
+</body>
+</html>
